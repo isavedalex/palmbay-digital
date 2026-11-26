@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Email signature: Palm Bay Digital</title>
+<style>
+  body { margin: 0; padding: 32px 16px; background: #eef0f2; color: #111418; font: 16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 24px; color: #5b6470; }
+  .card { background: #fff; border: 1px solid #d5d9de; padding: 28px 24px; }
+  button { margin: 20px 0 0; padding: 12px 20px; border: 0; background: #4B52D9; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #F13CCA; outline-offset: 2px; }
+  #status { margin-left: 12px; color: #5b6470; }
+  ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your email signature</h1>
+  <p class="lead">Press the button, then paste it into Gmail. Steps are below.</p>
+
+  <div class="card">
+    <div id="signature">
+<!-- SIGNATURE START: everything between these comments is the signature. Inline styles and tables only, so mail apps keep the layout. -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#111418;">
+  <tr>
+    <td valign="top" style="padding:0 16px 0 0;">
+      <a href="https://palmbay.digital" style="text-decoration:none;"><img id="logo" src="https://palmbay.digital/email-signature/logo.png" width="76" height="76" alt="Palm Bay Digital" style="display:block;width:76px;height:76px;border:0;border-radius:6px;"></a>
+    </td>
+    <td valign="top" style="padding:0 0 0 16px;border-left:2px solid #F13CCA;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+        <tr><td style="font-size:16px;line-height:20px;font-weight:bold;color:#111418;padding:0 0 2px;">Alex Crowley</td></tr>
+        <tr><td style="font-size:13px;line-height:18px;color:#5b6470;padding:0 0 8px;">Palm Bay Digital<br>Web design studio in Margate, Kent</td></tr>
+        <tr><td style="font-size:13px;line-height:19px;color:#111418;">
+          <span style="color:#5b6470;">Phone</span>&nbsp; <a href="tel:+447891173891" style="color:#111418;text-decoration:none;">07891 173891</a><br>
+          <span style="color:#5b6470;">Email</span>&nbsp; <a href="mailto:hello@palmbay.digital" style="color:#111418;text-decoration:none;">hello@palmbay.digital</a><br>
+          <span style="color:#5b6470;">Web</span>&nbsp; <a href="https://palmbay.digital" style="color:#4B52D9;text-decoration:none;font-weight:bold;">palmbay.digital</a>
+        </td></tr>
+        <tr><td style="font-size:11px;line-height:16px;color:#5b6470;padding:8px 0 0;">Palm Bay Digital Ltd · Company no. 15996143 (England &amp; Wales)<br>Registered office: Flat 12a Highcliffe Hall, 16 Eastern Esplanade, Margate CT9 2JB</td></tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- SIGNATURE END -->
+    </div>
+  </div>
+
+  <button type="button" id="copy">Copy signature</button><span id="status" role="status"></span>
+  <p id="notlive" hidden style="margin:16px 0 0;padding:12px 16px;background:#fff3cd;border:1px solid #e0c36a;">The logo is not on palmbay.digital yet, so this page is showing the local copy. Deploy the site before using the signature, or the logo will be missing in emails.</p>
+
+  <h2>Add it to Gmail</h2>
+  <ol>
+    <li>Press <strong>Copy signature</strong> above.</li>
+    <li>In Gmail on a computer, open the cog, then <strong>See all settings</strong>.</li>
+    <li>On the <strong>General</strong> tab, scroll to <strong>Signature</strong> and choose <strong>Create new</strong>.</li>
+    <li>Click in the box and paste.</li>
+    <li>Under <strong>Signature defaults</strong>, pick it for new emails and for replies.</li>
+    <li>Scroll to the bottom and press <strong>Save Changes</strong>.</li>
+  </ol>
+  <p>The Gmail phone app keeps its own plain-text signature. To use this one there, turn that off in the app's settings, and Gmail will use the one saved above.</p>
+</main>
+<script>
+  // The signature must point at the live logo. If that is not deployed yet,
+  // show the local copy here and say so; the copied signature keeps the live URL.
+  const LIVE_LOGO = "https://palmbay.digital/email-signature/logo.png";
+  const logo = document.getElementById("logo");
+  logo.addEventListener("error", () => {
+    if (logo.dataset.local) return;
+    logo.dataset.local = "1";
+    logo.src = "../public/email-signature/logo.png";
+    document.getElementById("notlive").hidden = false;
+  });
+  if (logo.complete && logo.naturalWidth === 0) logo.dispatchEvent(new Event("error"));
+  const signatureHtml = (node) => {
+    const copy = node.cloneNode(true);
+    const img = copy.querySelector("#logo");
+    img.src = LIVE_LOGO;
+    img.removeAttribute("id");
+    img.removeAttribute("data-local");
+    return copy.innerHTML;
+  };
+
+  // Copies the signature as formatted content, which is what Gmail's box needs.
+  document.getElementById("copy").addEventListener("click", async () => {
+    const node = document.getElementById("signature");
+    const status = document.getElementById("status");
+    let ok = false;
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([signatureHtml(node)], { type: "text/html" }),
+          "text/plain": new Blob([node.innerText], { type: "text/plain" }),
+        }),
+      ]);
+      ok = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      ok = document.execCommand("copy");
+      selection.removeAllRanges();
+    }
+    status.textContent = ok ? "Copied. Now paste it into Gmail." : "Could not copy. Select the signature by hand and copy it.";
+  });
+</script>
+</body>
+</html>
